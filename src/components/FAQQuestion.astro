@@ -1,12 +1,13 @@
 ---
 interface Props {
   question: string;
+  class?: string;
 }
 
-const { question } = Astro.props;
+const { question, class: className } = Astro.props;
 ---
 
-<div class="nine-slice">
+<div class:list={["nine-slice", className]}>
   <img src="/img/container/ui-container-tl.png" alt="" />
   <img src="/img/container/ui-container-tm.png" alt="" />
   <img src="/img/container/ui-container-tr.png" alt="" />

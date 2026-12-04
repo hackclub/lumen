@@ -2,7 +2,6 @@
 import GuideHeroVideo from '../guides/GuideHeroVideo.svelte';
 import LumenLogo from '../LumenLogo.astro';
 import BobbingText from '../BobbingText.astro';
-import Button from '../Button.svelte';
 import { getCollection } from 'astro:content';
 import { extractGuideDescription } from '../../utils/seo';
 
@@ -57,9 +56,6 @@ const chapterItems = siblingEntries.map((entry, index) => ({
           <div class="guide-page-title__hero-lines">
             {heroLines.map((line) => <BobbingText text={line} variant="guide" />)}
           </div>
-          <Button client:load href="https://submit.hackclub.com/hackcraft-lumen">
-            Submit your shader
-          </Button>
         </div>
       </div>
     )

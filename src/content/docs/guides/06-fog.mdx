@@ -10,7 +10,7 @@ But first - our `composite.fsh` file is getting a bit big. Let's create a new pa
 
 Let's start fresh:
 
-```glsl filename="composite1.vsh"
+```glsl title="composite1.vsh"
 #version 330 compatibility
 
 out vec2 texcoord;
@@ -23,7 +23,7 @@ void main() {
 
 The vertex shader is exactly the same as `composite.vsh`, as we're not really doing much there. The fragment shader, however, will be different!
 
-```glsl filename="composite1.fsh"
+```glsl title="composite1.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;
@@ -61,7 +61,7 @@ Fog only appears in distant areas. Let's use the `far` uniform to see what we co
 
 Here's how we do that with GLSL:
 
-```diff lang="glsl" filename="composite1.fsh"
+```diff lang="glsl" title="composite1.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;
@@ -107,7 +107,7 @@ The fog works! Actually... it works a little *too* well. There's too much fog! T
 This is a graph where X is the distance, and Y is the fog amount. We currently are using the red function - we want to have something more similar to the blue one. Let's define it!
 
 
-```diff lang="glsl" filename="composite1.fsh"
+```diff lang="glsl" title="composite1.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;

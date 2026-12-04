@@ -8,7 +8,7 @@ For most Minecraft shaders, shadows are implemented via something called **shado
 
 To render a shadow-map, we'll need to create two files: `shadow.vsh` and `shadow.fsh`.
 
-```glsl filename="shadow.vsh"
+```glsl title="shadow.vsh"
 #version 330 compatibility
 
 out vec2 texcoord;
@@ -21,7 +21,7 @@ void main() {
 }
 ```
 
-```glsl filename="shadow.fsh"
+```glsl title="shadow.fsh"
 #version 330 compatibility
 
 uniform sampler2D gtexture;
@@ -46,7 +46,7 @@ We now have Iris rendering a shadow map from the perspective of the sun/moon!
 ## How does it look like?
 Glad you asked. Let's go to our `final.fsh` program to take a look. The shadow map is stored in `shadowtex0` - so let's add that to our final program and see how it looks like:
 
-```diff lang="glsl" filename="final.fsh"
+```diff lang="glsl" title="final.fsh"
 #version 330 compatibility
 
  uniform sampler2D colortex0;
@@ -70,7 +70,7 @@ void main() {
 
 What you're seeing here are trees! On the left, we see what's closest to the sun, going further away as we go to the right of the map. White pixels mean "near", black pixels mean "far". If something is further away from the sun, it must be in shadow!
 
-```diff lang="glsl" filename="final.fsh"
+```diff lang="glsl" title="final.fsh"
 #version 330 compatibility
 
  uniform sampler2D colortex0;
@@ -105,7 +105,7 @@ To do this, we first need to determine the position of the pixel at all. We can 
 
 To do these space conversions, we will make use of a function, `projectAndDivide`. This function applies a projection matrix and then divides by the `w` component, skipping clip space. Let's place this function in `composite.fsh`.
 
-```diff lang="glsl" filename="composite.fsh"
+```diff lang="glsl" title="composite.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;
@@ -177,7 +177,7 @@ Recall that the shadow map contains the distance between the nearest thing and t
 
 We can compare the depth in the shadow map at our shadow position's `xy` component to the `z` component of our shadow position. If the `z` component (which stores depth!) is not greater than the depth, then it must be in sunlight. We can do this using the `step(x, edge)` function, which returns `0.0` if `x < edge` - and `1.0` otherwise.
 
-```diff lang="glsl" filename="composite.fsh"
+```diff lang="glsl" title="composite.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;
@@ -250,7 +250,7 @@ Now - after reloading with `R`, you'll notice that we have some odd patterns eme
 
 This is called **shadow acne**. It occurs when something ends up casting a shadow on *itself*, due to lack of precision in the shadow map. We can fix this by adding something known as **shadow bias**, where we offset surfaces slightly towards the sun to prevent them casting shadows on themselves.
 
-```diff lang="glsl" filename="composite.fsh"
+```diff lang="glsl" title="composite.fsh"
 #version 330 compatibility
 
 uniform sampler2D colortex0;
@@ -324,7 +324,7 @@ Shadow acne eliminated! But, our shadows are a bit... blobby. That's because of 
 ## Making Shadows Sharper
 The most straightforward solution is to simply increase the resolution of the shadow map:
 
-```diff lang="glsl" filename="shadow.fsh"
+```diff lang="glsl" title="shadow.fsh"
 #version 330 compatibility
 
 uniform sampler2D gtexture;
@@ -378,7 +378,7 @@ Let's open `shadowDistort.glsl` and write our function to squish our shadow coor
 
 In **shadow clip space** (`shadowClipPos`), all positions are between `-1.0` and `1.0`. As the distance from the position to the origin (where the player is) increases, we want to make that distance even greater by pushing it closer to the edge. To solve this, we can divide the position by the distance to the origin.
 
-```glsl filename="/lib/shadowDistort.glsl"
+```glsl title="/lib/shadowDistort.glsl"
 vec3 distortShadowClipPos(vec3 shadowClipPos) {
   float distortionFactor = length(shadowClipPos.xy); // distance from the player in shadow clip space
   distortionFactor += 0.1; // very small distances can cause issues so we add this to slightly reduce the distortion
@@ -393,7 +393,7 @@ We do not apply distortion to the `z` component as the origin of shadow clip spa
 
 Let's now apply that distortion! Recall how vertex shaders can distort where we actually apply pixel colors - we'll apply that distortion in `shadow.vsh`.
 
-```diff lang="glsl" filename="shadow.vsh"
+```diff lang="glsl" title="shadow.vsh"
 #version 330 compatibility
 
 + #include "/lib/shadowDistort.glsl"
@@ -411,7 +411,7 @@ void main() {
 
 Let's take a look at the shadow map texture!
 
-```diff lang="glsl" filename="final.fsh"
+```diff lang="glsl" title="final.fsh"
 #version 330 compatibility
 
  uniform sampler2D colortex0;
@@ -435,7 +435,7 @@ void main() {
 
 Success! Stuff in the middle of the shadowmap has been expanded to take up more space. Let's disable our preview.
 
-```diff lang="glsl" filename="final.fsh"
+```diff lang="glsl" title="final.fsh"
 #version 330 compatibility
 
  uniform sampler2D colortex0;
@@ -457,7 +457,7 @@ void main() {
 
 ...and apply the distortion in `composite.fsh`!
 
-```diff lang="glsl" filename="composite.fsh"
+```diff lang="glsl" title="composite.fsh"
 #version 330 compatibility
 
 + #include "/lib/shadowDistort.glsl"
@@ -547,7 +547,7 @@ Iris gives us a couple of shadow-map `uniform`s that can help us with that:
 
 Let's add all of these to our `composite.fsh` so we can access them, and write a function to get a proper, colored shadow!
 
-```diff lang="glsl" filename="composite.fsh"
+```diff lang="glsl" title="composite.fsh"
 #version 330 compatibility
 
 #include "/lib/shadowDistort.glsl"

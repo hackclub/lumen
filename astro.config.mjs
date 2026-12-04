@@ -1,20 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
 import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { remarkCodeFilenames } from './src/plugins/remark-code-filenames.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || process.env.SITE_URL,
-  output: 'server',
-  adapter: node({
-    mode: 'standalone'
-  }),
-  markdown: {
-    remarkPlugins: [remarkCodeFilenames]
+  site: 'https://lumen.hackcraft.hackclub.com',
+  redirects: {
+    '/guides': '/guides/01-getting-oriented'
   },
   integrations: [
     starlight({
@@ -42,10 +36,7 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Guides',
-          collapsed: false,
-          autogenerate: {
-            directory: 'guides'
-          }
+          items: [{ autogenerate: { directory: 'guides' } }]
         }
       ],
       customCss: ['/src/styles/starlight.css'],

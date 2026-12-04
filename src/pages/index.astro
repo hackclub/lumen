@@ -43,12 +43,20 @@ const structuredData = {
         "@type": "ImageObject",
         url: ogImageHref
       },
-      significantLink: [guidesHref, "https://submit.hackclub.com/hackcraft-lumen"]
+      significantLink: [guidesHref]
     },
     {
       "@type": "FAQPage",
       "@id": `${canonicalHref}#faq`,
       mainEntity: [
+        {
+          "@type": "Question",
+          name: "Is Lumen still running?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Lumen has ended and submissions are closed, but the guides are still free to read."
+          }
+        },
         {
           "@type": "Question",
           name: "I don't know anything about shaders!",
@@ -59,26 +67,10 @@ const structuredData = {
         },
         {
           "@type": "Question",
-          name: "What is Hackatime?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Hackatime tracks how much time you spent on your shader project so Lumen can verify your work."
-          }
-        },
-        {
-          "@type": "Question",
           name: "I have other questions!",
           acceptedAnswer: {
             "@type": "Answer",
             text: "You can ask questions in Hack Club's #mc-modding Slack channel for help with shaders and submissions."
-          }
-        },
-        {
-          "@type": "Question",
-          name: "How can I get a GPU?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "High-quality, creative shaderpacks with substantial effort are eligible for GPU prizes through Lumen."
           }
         }
       ]
@@ -115,20 +107,19 @@ const structuredData = {
     <main class="relative">
       <header class="flex h-screen items-center justify-center">
         <div class="max-w-4xl text-center text-white">
-          <h1 class="sr-only">Hack Club Lumen helps you learn Minecraft shader development and submit your shaderpack for prizes.</h1>
+          <h1 class="sr-only">Hack Club Lumen teaches you how to make Minecraft shaders.</h1>
           <div class="flex items-end justify-center cursor-pointer">
             <LumenLogo variant="home" interactive showHackclubBadge />
           </div>
 
           <BobbingText
-            text="Make Minecraft shaders, get Minecraft and GPUs!"
+            text="Learn to make your own Minecraft shaders!"
             variant="home"
             class="mt-4"
           />
 
           <div class="flex flex-col gap-2 mt-10">
-            <Button client:load href="https://submit.hackclub.com/hackcraft-lumen">Submit your shader</Button>
-            <Button client:load href="/guides" popDelay={0.4}>Read guide</Button>
+            <Button client:load href="/guides">Read guide</Button>
           </div>
         </div>
       </header>
@@ -137,37 +128,37 @@ const structuredData = {
         <div class="max-w-6xl text-center text-white">
           <h2 class="section-title" data-text="What's Lumen...?">What's Lumen...?</h2>
           <p class="mt-6 leading-relaxed text-[#E95B5F] text-3xl minecraft-text">
-            Lumen is a Hack Club YSWS where you ship a shaderpack, and get Minecraft! The authors of the best shaderpacks can get any GPU up to an RTX 5060 Ti (or equivalent).
+            Lumen was a Hack Club YSWS where teens shipped shaderpacks and got Minecraft and GPUs! The event has ended, but the guides are staying up for anyone who wants to learn.
           </p>
         </div>
       </section>
 
       <section class="flex h-screen items-center justify-center plank-box-section" style="perspective: 1200px; transform-style: preserve-3d;">
-        <Sign x={-500} y={-300} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[60, -70, 0]} finalRotation={[0, 50, 0]} bobDelay={0} finalScrollY={1500} href="https://hackatime.hackclub.com">
+        <Sign x={-500} y={-300} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[60, -70, 0]} finalRotation={[0, 50, 0]} bobDelay={0} finalScrollY={1500} href="/guides">
           <p class="section-body text-lg text-center leading-relaxed">
-            <b class="minecraft-bold">STEP 1</b> </br>
-            Set up Hackatime to track your time!
+            <b class="minecraft-bold">STEP 1</b> <br />
+            Read our guides to learn the basics!
           </p>
         </Sign>
 
         <Sign x={600} y={-100} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[15, 25, -8]} finalRotation={[0, -50, 0]} bobDelay={1.2} finalScrollY={1500} href="/guides">
           <p class="section-body text-lg text-center leading-relaxed">
-            <b class="minecraft-bold">STEP 2</b> </br>
-            Make the shaders of your dreams by following our guides!
+            <b class="minecraft-bold">STEP 2</b> <br />
+            Make the shaders of your dreams!
           </p>
         </Sign>
 
         <Sign x={-500} y={300} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[100, 25, -80]} finalRotation={[0, 50, 0]} bobDelay={1.5} finalScrollY={2000} href="https://modrinth.com">
           <p class="section-body text-lg text-center leading-relaxed">
-            <b class="minecraft-bold">STEP 3</b> </br>
+            <b class="minecraft-bold">STEP 3</b> <br />
             Publish your shader on Modrinth!
           </p>
         </Sign>
 
-        <Sign x={500} y={600} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[30, 25, -8]} finalRotation={[0, -50, 0]} bobDelay={1.5} finalScrollY={2000} href="https://submit.hackclub.com/hackcraft-lumen">
+        <Sign x={500} y={600} z={0} rotateX={0} rotateY={0} rotateZ={0} initialRotation={[30, 25, -8]} finalRotation={[0, -50, 0]} bobDelay={1.5} finalScrollY={2000} href="https://app.slack.com/client/T0266FRGM/C07NQ5QAYNQ">
           <p class="section-body text-lg text-center leading-relaxed">
-            <b class="minecraft-bold">STEP 4</b> </br>
-            Get Minecraft and work towards a GPU!
+            <b class="minecraft-bold">STEP 4</b> <br />
+            Show it off in #mc-modding!
           </p>
         </Sign>
       </section>
@@ -176,27 +167,20 @@ const structuredData = {
         <div class="max-w-4xl w-full text-white px-6 pt-128">
           <h2 class="section-title text-center !text-6xl mb-16" data-text="FAQ">FAQ</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FAQQuestion question="Is Lumen still running?">
+              Lumen has ended and submissions are closed. Thanks to everyone who shipped a shaderpack!
+              The guides are staying up, so you can still learn and make your own.
+            </FAQQuestion>
+
             <FAQQuestion question="I don't know anything about shaders!">
               That's not a question - but you're in luck! We crafted guides specifically for Lumen to get you started.
 
-              <WidgetButton client:load href="/guides">Read the guide</Button>
+              <WidgetButton href="/guides">Read the guide</WidgetButton>
             </FAQQuestion>
 
-            <FAQQuestion question="What is Hackatime?">
-              Hackatime is our tool to track how much time you've spent on your project. We use this to verify that you've put
-              in the effort to make your shader.
-
-              <WidgetButton client:load href="https://hackatime.hackclub.com/signin">Set up Hackatime</Button>
-            </FAQQuestion>
-
-            <FAQQuestion question="I have other questions!">
+            <FAQQuestion question="I have other questions!" class="md:col-span-2">
               Join our channel (<a target="_blank" class="text-blue-700" href="https://app.slack.com/client/T0266FRGM/C07NQ5QAYNQ">#mc-modding</a>) on Hack Club's Slack!
               We're there to answer any questions, help you out with your shaders, and chat about shaders.
-            </FAQQuestion>
-
-            <FAQQuestion question="How can I get a GPU?">
-              Shaderpacks that are high quality, creative, and have a lot of time put into them are eligible.
-              We'll give you feedback on how to improve your shaderpack to get a GPU!
             </FAQQuestion>
           </div>
         </div>
@@ -205,13 +189,12 @@ const structuredData = {
       <section class="flex h-screen items-center justify-center">
 
         <div class="max-w-4xl text-center text-white">
-          <h2 class="section-title" data-text="Ready to submit?">Ready to submit?</h2>
+          <h2 class="section-title" data-text="Ready to start?">Ready to start?</h2>
           <p class="leading-relaxed text-[#E95B5F] text-2xl minecraft-text mt-6">
-            Make sure you tracked your time with Hackatime before submitting! You can submit as many shaderpacks as you'd like, as long
-            as you've worked on all of them.
+            No shader experience needed! The guides take you from your very first shader all the way to shadows and fog.
           </p>
 
-          <Button client:load class="mt-16" href="https://submit.hackclub.com/hackcraft-lumen" bob>Submit your shader</Button>
+          <Button client:load class="mt-16" href="/guides" bob>Read the guide</Button>
         </div>
       </section>
     </main>
